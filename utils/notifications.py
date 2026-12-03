@@ -23,7 +23,7 @@ def send_email(to_email, subject, html_content):
 
             sender=SendTransacEmailRequestSender(
                 name="Smart Placement Management",
-                email="smartplacement2026@gmail.com"
+                email="otpverifyparameter@gmail.com"
             ),
 
             to=[
