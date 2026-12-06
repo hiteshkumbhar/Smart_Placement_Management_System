@@ -16,6 +16,8 @@ from Recruiter import Recruiter_bp
 from utils.notifications import notifications, send_email
 from api import api_bp
 from flasgger import Swagger
+from urllib.parse import urlsplit
+import time
 load_dotenv()
 
 app = Flask(__name__)
@@ -119,7 +121,7 @@ def Reset_Password():
         if user:
             token = s.dumps(email,salt='email-reset-salt')
             link = url_for('reset_token',token=token,_external=True)
-            html_content = f"""
+            html_content = f'''
                 <h2>Password Reset Request</h2>
 
                 <p>
@@ -141,7 +143,7 @@ def Reset_Password():
                 <p>
                     If you did not request this, please ignore this email.
                 </p>
-            """
+            '''
             email_sent = send_email(email,'Password Reset Request',html_content)
             if email_sent:
                 flash('Check your email to reset the password','reset_password')
@@ -176,7 +178,6 @@ def reset_token():
 
 ############################################## Logout ###################################################
 @app.route('/logout', methods=['POST'])
-@jwt_required()
 def logout():
     response = redirect(url_for('home'))
     unset_jwt_cookies(response)
