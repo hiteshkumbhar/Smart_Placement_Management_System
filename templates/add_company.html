@@ -727,23 +727,17 @@
                                         value="{% if mode == 'edit' %}{{ company.phone or '' }}{% endif %}">
 
                                     <small class="error" id="HR_numberError"></small>
-                                    {% if messages %}
-
-                                    {% for category, message in messages %}
-
-                                    {% if category == "profile_pic" or category == "number" %}
-
-                                    <div class="flash-message">
-                                        {{ message }}
-                                    </div>
-
-                                    {% endif %}
-
-                                    {% endfor %}
-
-                                    {% endif %}
-                                    {% endwith %}
-
+									{% with messages = get_flashed_messages(with_categories=true) %}
+									{% if messages %}
+										{% for category, message in messages %}
+											{% if category == "profile_pic" or category == "number" %}
+												<div class="flash-message">
+													{{ message }}
+												</div>
+											{% endif %}
+										{% endfor %}
+									{% endif %}
+									{% endwith %}
                                 </div>
 
 
