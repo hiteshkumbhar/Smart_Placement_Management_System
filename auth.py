@@ -33,24 +33,3 @@ def get_current_user():
 def db_user_by_id(user_id):
     return Users.query.filter_by(user_id=user_id).first()
 
-
-def role_required(*allowed_roles):
-    def decorator(view_function):
-        @wraps(view_function)
-        @jwt_required()
-        def wrapped(*args, **kwargs):
-            user = get_current_user()
-
-            if user is None:
-                abort(401)
-
-            if user.role not in allowed_roles:
-                abort(403)
-
-            g.current_user = user
-
-            return view_function(*args, **kwargs)
-
-        return wrapped
-
-    return decorator
