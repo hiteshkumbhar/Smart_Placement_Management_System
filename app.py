@@ -185,31 +185,6 @@ def logout():
 
 ############################################## Login ######################################################
 
-@app.route("/refresh", methods=["POST"])
-@jwt_required(refresh=True)
-def refresh():
-
-    identity = get_jwt_identity()
-
-    # Confirm that the account still exists.
-    user = Users.query.filter_by(
-        user_id=int(identity)
-    ).first()
-
-    if user is None:
-        return jsonify({"error": "User no longer exists"}), 401
-
-    new_access_token = create_access_token(
-        identity=str(user.user_id)
-    )
-
-    response = jsonify({
-        "message": "Access token refreshed"
-    })
-
-    set_access_cookies(response, new_access_token)
-
-    return response
 
 @app.before_request
 def refresh_access_token_if_needed():
